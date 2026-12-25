@@ -1,0 +1,228 @@
+---
+const initialLines = [
+  { type: "system", text: "ARAM INTERFACE / SESSION INITIALIZED" },
+  { type: "system", text: "Type 'help' to explore available commands." }
+];
+---
+
+<div class="console panel">
+  <div class="console-header">
+    <div class="dots">
+      <i></i><i></i><i></i>
+    </div>
+    <span class="mono">interactive.interface</span>
+    <span class="mono console-state">READY</span>
+  </div>
+
+  <div class="console-body">
+    <div class="console-meta mono">
+      <span>ENVIRONMENT / PROFILE</span>
+      <span>SESSION 001</span>
+    </div>
+
+    <div id="console-output" aria-live="polite">
+      {initialLines.map((line) => (
+        <p class="system-line mono">{line.text}</p>
+      ))}
+    </div>
+
+    <form id="console-form" class="console-input-row">
+      <label class="prompt mono" for="console-input">aram@system:~$</label>
+      <input
+        id="console-input"
+        class="mono"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="enter a command..."
+        aria-label="Enter console command"
+      />
+    </form>
+  </div>
+</div>
+
+<style>
+  .console {
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .22);
+  }
+
+  .console-header {
+    height: 45px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, .018);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #425260;
+  }
+
+  .dots i:first-child { background: #d78c81; }
+  .dots i:nth-child(2) { background: #d8b979; }
+  .dots i:nth-child(3) { background: #75bba4; }
+
+  .console-header > span {
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .console-header .console-state {
+    color: var(--accent);
+  }
+
+  .console-body {
+    min-height: 210px;
+    padding: 20px;
+  }
+
+  .console-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #647789;
+    font-size: 9px;
+    letter-spacing: .7px;
+  }
+
+  .system-line, .output-line {
+    font-size: 11px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+
+  .system-line {
+    color: var(--accent);
+  }
+
+  .output-line {
+    color: #b6c4d1;
+  }
+
+  .command-line {
+    color: var(--accent);
+  }
+
+  .console-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .prompt {
+    color: var(--accent);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 11px;
+  }
+
+  input::placeholder {
+    color: #526170;
+  }
+</style>
+
+<script>
+  const form = document.querySelector("#console-form");
+  const input = document.querySelector("#console-input");
+  const output = document.querySelector("#console-output");
+
+  const commands = {
+    help: [
+      "Available commands:",
+      "about     - Learn more about me",
+      "skills    - Explore technical expertise",
+      "projects  - View engineering projects",
+      "research  - Explore AI research",
+      "contact   - Find contact information",
+      "clear     - Clear console"
+    ],
+    about: [
+      "Software Engineer focused on backend engineering,",
+      "scalable systems and artificial intelligence."
+    ],
+    skills: [
+      "BACKEND: Python, Django, REST APIs",
+      "DATABASE: PostgreSQL, Redis",
+      "INFRA: Linux, Networking",
+      "AI: LLMs, Machine Learning"
+    ],
+    projects: [
+      "Project directory:",
+      "01 / Backend platforms",
+      "02 / AI engineering",
+      "03 / Automation tools",
+      "Visit the Projects section for details."
+    ],
+    research: [
+      "Research interests:",
+      "Large Language Models",
+      "AI systems and intelligent applications"
+    ],
+    contact: [
+      "Navigate to the Contact section below."
+    ]
+  };
+
+  if (form && input && output) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const command = input.value.trim().toLowerCase();
+      if (!command) return;
+
+      const addLine = (text, className) => {
+        const line = document.createElement("p");
+        line.className = `${className} mono`;
+        line.textContent = text;
+        output.appendChild(line);
+      };
+
+      addLine(`aram@system:~$ ${command}`, "command-line");
+
+      if (command === "clear") {
+        output.innerHTML = "";
+      } else if (commands[command]) {
+        commands[command].forEach((line) => addLine(line, "output-line"));
+
+        if (command === "contact") {
+          document.querySelector("#contact")?.scrollIntoView({
+            behavior: "smooth"
+          });
+        }
+        if (command === "projects") {
+          document.querySelector("#projects")?.scrollIntoView({
+            behavior: "smooth"
+          });
+        }
+      } else {
+        addLine(`Command not found: ${command}. Try 'help'.`, "output-line");
+      }
+
+      input.value = "";
+      output.scrollTop = output.scrollHeight;
+    });
+  }
+</script>

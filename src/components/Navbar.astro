@@ -1,0 +1,100 @@
+---
+const links = [
+  { label: "About", href: "#about" },
+  { label: "Expertise", href: "#expertise" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" }
+];
+---
+
+<header id="site-navbar" class="header">
+  <div class="container nav">
+    <a class="brand mono" href="/" aria-label="Home">
+      ARAM<span>.</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      {links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+
+    <a class="availability mono" href="#contact">
+      <span></span>
+      LET'S CONNECT
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(9, 14, 20, .84);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(35, 51, 66, .8);
+  }
+
+  .nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  }
+
+  .brand {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .brand span {
+    color: var(--accent);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  nav a {
+    color: var(--muted);
+    font-size: 12px;
+    transition: color .2s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  .availability {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: .5px;
+  }
+
+  .availability span {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(101, 214, 206, .5);
+  }
+
+  @media (max-width: 680px) {
+    nav {
+      display: none;
+    }
+
+    .nav {
+      min-height: 66px;
+    }
+  }
+</style>

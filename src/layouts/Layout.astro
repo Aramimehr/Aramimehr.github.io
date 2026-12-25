@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+
+const {
+  title = "Aram | Software Engineer",
+  description = "Software Engineer focused on backend engineering and artificial intelligence."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090e14" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Navbar />
+    <slot />
+    <footer id="site-footer" class="footer">
+      <div class="container footer-inner">
+        <span class="mono">ARAM<span class="accent">.</span></span>
+        <span>Designed & built with intention.</span>
+        <span class="mono">© {new Date().getFullYear()}</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .footer-inner {
+      flex-wrap: wrap;
+    }
+  }
+</style>
