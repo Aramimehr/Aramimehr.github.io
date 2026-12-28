@@ -2,141 +2,43 @@
 
 :root {
   color-scheme: dark;
-  --bg: #090e14;
-  --surface: #101923;
-  --surface-2: #141f2b;
-  --border: #233342;
-  --text: #e7edf3;
-  --muted: #8b9bab;
-  --accent: #65d6ce;
-  --accent-soft: rgba(101, 214, 206, .10);
+  --bg: #161819;
+  --surface: #1c1f20;
+  --surface-2: #252829;
+  --border: #343839;
+  --text: #e9e9e6;
+  --muted: #b2b6b5;
+  --subtle: #929997;
+  --accent: #9dc8b6;
+  --accent-soft: rgba(157, 200, 182, .08);
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
-  margin: 0;
-  min-width: 320px;
-  background:
-    radial-gradient(ellipse at 75% 5%, rgba(35, 91, 112, .12), transparent 35%),
-    var(--bg);
-  color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  line-height: 1.6;
+  margin: 0; min-width: 320px; background: var(--bg); color: var(--text);
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
-
-body, button, input {
-  font-family: inherit;
+button, input { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { color: var(--bg); background: var(--accent); }
+.container { width: min(1050px, calc(100% - 64px)); margin-inline: auto; }
+.mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+.section { padding: 48px 0 52px; border-top: 1px solid var(--border); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 5px; }
+.accent { color: var(--accent); }
+.muted { color: var(--muted); }
+body.developer-mode #site-navbar, body.developer-mode #site-footer { display: none !important; }
+@media (max-width: 620px) {
+  .container { width: calc(100% - 36px); }
+  .section { padding: 36px 0 40px; }
+  html { scroll-padding-top: 110px; }
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, a, input {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  color: inherit;
-}
-
-::selection {
-  color: var(--bg);
-  background: var(--accent);
-}
-
-.container {
-  width: min(1120px, calc(100% - 48px));
-  margin-inline: auto;
-}
-
-.mono {
-  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--accent);
-  font: 500 11px/1.5 "JetBrains Mono", monospace;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 20px;
-  height: 1px;
-  background: var(--accent);
-}
-
-.section {
-  padding: 100px 0;
-  border-top: 1px solid var(--border);
-}
-
-.section-heading {
-  margin: 12px 0 12px;
-  font-size: clamp(28px, 4vw, 42px);
-  letter-spacing: -1.5px;
-  line-height: 1.2;
-}
-
-.section-description {
-  max-width: 570px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.panel {
-  background: linear-gradient(145deg, rgba(20, 31, 43, .9), rgba(13, 21, 30, .9));
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.accent {
-  color: var(--accent);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(101, 214, 206, .025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(101, 214, 206, .025) 1px, transparent 1px);
-  background-size: 42px 42px;
-}
-
-@media (max-width: 640px) {
-  .container {
-    width: min(100% - 32px, 1120px);
-  }
-
-  .section {
-    padding: 70px 0;
-  }
-}
-
-
-/* Developer-mode chrome */
-body.developer-mode {
-  background: #080d13;
-}
-
-body.developer-mode #site-navbar,
-body.developer-mode #site-footer,
-body.developer-mode #switch-to-developer {
-  display: none !important;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

@@ -10,14 +10,12 @@ export const profile = {
 
   // PROFESSIONAL INTRODUCTION
   introduction:
-    "I design and build reliable backend systems, explore software architecture, and develop intelligent solutions powered by artificial intelligence.",
+    "I work on backend systems, mainly with Python and Django. I'm also studying artificial intelligence and building small tools to put what I learn into practice.",
 
   about: [
-    "I'm a software engineer focused on backend development, Python, Django, RESTful APIs, database design, and distributed systems. I enjoy solving complex engineering problems and building scalable, maintainable software.",
+    "Most of my software work is on the backend, from Django and REST APIs to databases, caching and Linux environments. I'm interested in how the pieces of a system fit together and how to keep them maintainable.",
 
-    "Alongside software engineering, I'm pursuing a Master's degree in Artificial Intelligence at Isfahan University of Technology, with interests in machine learning, deep learning, and practical AI applications.",
-
-    "I'm passionate about continuous learning, understanding systems at a deeper level, and turning technical ideas into practical solutions."
+    "I'm pursuing a Master's degree in Artificial Intelligence at Isfahan University of Technology. Outside my coursework, I build projects around NLP and machine learning, often starting with a problem I want to solve myself."
   ],
 
   // EDUCATION
